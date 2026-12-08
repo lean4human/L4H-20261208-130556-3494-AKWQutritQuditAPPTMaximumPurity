@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-130556-3494-AKWQutritQuditAPPTMaximumPurity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every integer $n\\ge 3$, the maximum of $\\operatorname{Tr}(\\rho^2)$ over absolutely PPT density matrices on the qutrit–qudit system is\n\n$$P_n=\\max\\left\\{\\frac{3n+8}{(3n+2)^2},\\frac{3}{8n}\\right\\}.$$\n\nFor $3\\le n\\le 8$, the first candidate is larger and equality is attained by a state with spectrum $(3,\\underbrace{1,\\ldots,1}_{3n-1})/(3n+2)$. For $n\\ge 9$, the second candidate is larger and equality is attained by a state with spectrum $(\\underbrace{2,\\ldots,2}_{n},\\underbrace{1,\\ldots,1}_{2n})/(4n)$.",
+          "title": "Ahiable–Kothakonda–Winter Conjecture 6.7 for qutrit–qudit states",
+          "value": "The result gives a sharp global upper bound on purity for absolutely PPT qutrit–qudit states and identifies a spectrum attaining it in each dimension. It establishes equality with the inscribed-polytope maximum in the entire qutrit–qudit sector."
+        },
+        "zh": {
+          "statement": "证明对每个整数 $n\\ge 3$，三能级–多能级系统中绝对正偏转置密度矩阵的纯度 $\\operatorname{Tr}(\\rho^2)$ 的最大值为\n\n$$P_n=\\max\\left\\{\\frac{3n+8}{(3n+2)^2},\\frac{3}{8n}\\right\\}.$$\n\n当 $3\\le n\\le 8$ 时，第一个候选值较大，谱为 $(3,\\underbrace{1,\\ldots,1}_{3n-1})/(3n+2)$ 的态达到等号。当 $n\\ge 9$ 时，第二个候选值较大，谱为 $(\\underbrace{2,\\ldots,2}_{n},\\underbrace{1,\\ldots,1}_{2n})/(4n)$ 的态达到等号。",
+          "title": "Ahiable–Kothakonda–Winter 猜想 6.7 的三能级–多能级情形",
+          "value": "结论给出所有三能级–多能级 APPT 态的最优纯度上界，并在每个维数给出达到上界的谱。它确立了整个三能级–多能级子域中 APPT 态与内接多面体的最大纯度相等。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jennifer Ahiable",
+          "Naga Bhavya Teja Kothakonda",
+          "Andreas Winter"
+        ],
+        "locator": "arXiv:2608.03390v2, §6.1, Conjecture 6.7, printed and PDF p. 29, restricted to m = 3 and every n ≥ 3. Theorem 6.3 and Corollary 6.4, pp. 23–27, supply the polytope maximum and Eq. (44) gives the spectra.",
+        "path": "README.md",
+        "prior_credit": "Ahiable, Kothakonda and Winter prove the inscribed-polytope maximum in Theorem 6.3 and Corollary 6.4, give attaining spectra in Eq. (44), and conjecture the same maximum and attainment for the full APPT set. TrureTuring proves the full qutrit–qudit restriction for every n ≥ 3 in D5.S3.Quantum.Entanglement.AbsolutePPT.QutritQuditMaximumPurity.result at 6a8f937d37846efcc7c664305f7b5038f5239c57.",
+        "revision": "263aa44785181f1c262804b5024b7d26342e6efc",
+        "sha256": "013262c4e99af836c2b9a795322687c3a382a59ac3c90104d04a720feed22ee3"
+      },
+      "state": "preparing",
+      "target_digest": "a053dcb8e69b0903a13eada6a1e41be09b7f4326c53c486b0a4e0f139878eaf2"
+    }
+  }
 }
