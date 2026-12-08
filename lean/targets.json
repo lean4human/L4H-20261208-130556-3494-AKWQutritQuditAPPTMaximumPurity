@@ -24,6 +24,30 @@
           "value": "结论给出所有三能级–多能级 APPT 态的最优纯度上界，并在每个维数给出达到上界的谱。它确立了整个三能级–多能级子域中 APPT 态与内接多面体的最大纯度相等。"
         }
       },
+      "review": {
+        "boundary_cases": "The dimensions begin at n = 3. The purity comparison has the sign of −3n²+28n−12. It is positive through n = 8 in this domain and strictly negative from n = 9 onward.",
+        "correspondence": {
+          "conclusion": "Eq. (34) with m = 3 and t = n gives (3n+8)/(3n+2)^2 and 3/(8n). The supremum equals their maximum. The prescribed diagonal witness belongs to the feasible set and has this purity. For 3 ≤ n ≤ 8 there is one entry 3/(3n+2) at (0,0) and 3n−1 entries 1/(3n+2). For n ≥ 9 there are n entries 2/(4n) with first index zero and 2n entries 1/(4n). These are Eq. (44) and Eq. (45) at m = 3.",
+          "correspondence": "A diagonal density matrix with either given spectrum is unitarily equivalent to any density matrix with the same spectrum. APPT and purity are invariant under that equivalence. The target therefore states equality of the maxima and the conjectured spectral attainment.",
+          "definitions": "The (i,a),(j,b) entry of the partial transpose is the (i,b),(j,a) entry of UρU†. Semidefinite positivity is required for each global unitary U. For Hermitian ρ, the trace of ρ squared is real and equals the sum of squared eigenvalues. The Lean set collects precisely these real purities of APPT density matrices.",
+          "hypotheses": "Every natural n with 3 ≤ n is included. Both matrix indices range over Fin 3 × Fin n, so the complex matrices describe all operators on the full bipartite space. The density hypotheses are positive semidefiniteness and complex trace equal to one. The APPT predicate quantifies over the unitary group on the whole tensor product.",
+          "reviewer": "site-review-57aNaX_XzINMaT_Y7Rqvy8DbjgiYh-Fz8HK2U0vTM1w",
+          "scope": "This is Conjecture 6.7 with the first local dimension fixed to three. The original domain is 2 ≤ m ≤ n with n > 2. The conjecture's higher and lower first local dimensions and the paper's separate absolute separability question in §7 have their own statements.",
+          "source_statement": "Conjecture 6.7 of arXiv:2608.03390v2, §6.1, p. 29, states that the full APPT purity maximum equals the inscribed-polytope maximum and is attained at the spectra of Eq. (44)."
+        },
+        "dependencies": "The target uses Mathlib finite complex matrices, ordinary trace, semidefinite positivity, the unitary group, and the real supremum. The original Theorem 6.3 and Eqs. (44)–(45) supply the polytope value and spectra.",
+        "domains": "Every natural n with 3 ≤ n is included. Both matrix indices range over Fin 3 × Fin n, so the complex matrices describe all operators on the full bipartite space.",
+        "evidence": {
+          "audit_sha256": "17cef910488af1934ec7bb9dab194f534d05bf053a802e21e122db08ac73b813",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a406c357b7c8cc2b8c59579088c6bc3c183e36d9cc472b96348d0b6e7733800b"
+        },
+        "nonvacuity": "The maximally mixed matrix I/(3n) is an APPT density matrix for every n in the domain. The feasible purities are at most one since the eigenvalues are nonnegative and sum to one. The explicit attaining state therefore realizes the real supremum as a maximum.",
+        "preparer": "site-publication-263aa44785181f1c262804b5024b7d26342e6efc",
+        "reviewer": "site-review-57aNaX_XzINMaT_Y7Rqvy8DbjgiYh-Fz8HK2U0vTM1w",
+        "source_sha256": "013262c4e99af836c2b9a795322687c3a382a59ac3c90104d04a720feed22ee3",
+        "target_digest": "a053dcb8e69b0903a13eada6a1e41be09b7f4326c53c486b0a4e0f139878eaf2"
+      },
       "source": {
         "authors": [
           "Jennifer Ahiable",
@@ -36,7 +60,7 @@
         "revision": "263aa44785181f1c262804b5024b7d26342e6efc",
         "sha256": "013262c4e99af836c2b9a795322687c3a382a59ac3c90104d04a720feed22ee3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a053dcb8e69b0903a13eada6a1e41be09b7f4326c53c486b0a4e0f139878eaf2"
     }
   }

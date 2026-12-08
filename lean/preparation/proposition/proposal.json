@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A density matrix $\\rho$ is positive semidefinite and satisfies $\\operatorname{Tr}(\\rho)=1$.",
+      "id": "density-domain",
+      "lean_fragment": "(rho.PosSemidef ∧ rho.trace = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is absolutely PPT if $(U\\rho U^\\dagger)^\\Gamma\\succeq 0$ for every global unitary $U$, where $\\Gamma$ is partial transposition on the second factor.",
+      "id": "absolute-ppt",
+      "lean_fragment": "(p.1, q.2) (q.1, p.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "P_n=\\max\\left\\{\\frac{3n+8}{(3n+2)^2},\\frac{3}{8n}\\right\\}",
+      "id": "purity-maximum",
+      "lean_fragment": "qutritQuditAPPT rho ∧ (rho * rho).trace.re = p} =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $3\\le n\\le 8$, the first candidate is larger and equality is attained by a state with spectrum $(3,\\underbrace{1,\\ldots,1}_{3n-1})/(3n+2)$.",
+      "id": "first-spectrum",
+      "lean_fragment": "(if ij.1 = 0 ∧ ij.2.val = 0 then 3 else 1) / (3 * (n : ℝ) + 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n\\ge 9$, the second candidate is larger and equality is attained by a state with spectrum $(\\underbrace{2,\\ldots,2}_{n},\\underbrace{1,\\ldots,1}_{2n})/(4n)$.",
+      "id": "second-spectrum",
+      "lean_fragment": "(if ij.1 = 0 then 2 else 1) / (4 * (n : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-263aa44785181f1c262804b5024b7d26342e6efc",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the sharp purity over all qutrit–qudit APPT density matrices and the diagonal state achieving it in every dimension n ≥ 3.",
+      "credit": "Jennifer Ahiable, Naga Bhavya Teja Kothakonda, and Andreas Winter posed Conjecture 6.7 in arXiv:2608.03390v1 and retained it in v2, §6.1, p. 29. Theorem 6.3 and Corollary 6.4 establish the polytope calculation. TrureTuring supplies the proof in the qutrit sector.",
+      "motivation": "An inscribed polytope gives an explicit lower bound for maximum absolute PPT purity. The conjecture asks whether any qutrit–qudit APPT spectrum can exceed it.",
+      "statement": "Prove that for every integer $n\\ge 3$, the maximum of $\\operatorname{Tr}(\\rho^2)$ over absolutely PPT density matrices on the qutrit–qudit system is\n\n$$P_n=\\max\\left\\{\\frac{3n+8}{(3n+2)^2},\\frac{3}{8n}\\right\\}.$$\n\nFor $3\\le n\\le 8$, the first candidate is larger and equality is attained by a state with spectrum $(3,\\underbrace{1,\\ldots,1}_{3n-1})/(3n+2)$. For $n\\ge 9$, the second candidate is larger and equality is attained by a state with spectrum $(\\underbrace{2,\\ldots,2}_{n},\\underbrace{1,\\ldots,1}_{2n})/(4n)$.",
+      "title": "Ahiable–Kothakonda–Winter Conjecture 6.7 for qutrit–qudit states"
+    },
+    "zh": {
+      "contribution": "形式化命题涵盖所有 n ≥ 3 的三能级–多能级绝对正偏转置密度矩阵，给出精确最大纯度和达到该值的对角态。",
+      "credit": "Jennifer Ahiable、Naga Bhavya Teja Kothakonda 与 Andreas Winter 在 arXiv:2608.03390v1 提出猜想 6.7，v2 第 6.1 节第 29 页保留此猜想。定理 6.3 和推论 6.4 给出内接多面体的计算，TrureTuring 给出三能级情形的形式化证明。",
+      "motivation": "内接多面体给出绝对正偏转置态最大纯度的显式下界。猜想问三能级–多能级系统中的绝对正偏转置态能否超过这个值。",
+      "statement": "证明对每个整数 $n\\ge 3$，三能级–多能级系统中绝对正偏转置密度矩阵的纯度 $\\operatorname{Tr}(\\rho^2)$ 的最大值为\n\n$$P_n=\\max\\left\\{\\frac{3n+8}{(3n+2)^2},\\frac{3}{8n}\\right\\}.$$\n\n当 $3\\le n\\le 8$ 时，第一个候选值较大，谱为 $(3,\\underbrace{1,\\ldots,1}_{3n-1})/(3n+2)$ 的态达到等号。当 $n\\ge 9$ 时，第二个候选值较大，谱为 $(\\underbrace{2,\\ldots,2}_{n},\\underbrace{1,\\ldots,1}_{2n})/(4n)$ 的态达到等号。",
+      "title": "Ahiable–Kothakonda–Winter 猜想 6.7 的三能级–多能级情形"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-130556-3494-AKWQutritQuditAPPTMaximumPurity",
+  "review_scope": {
+    "boundary_cases": "The dimensions begin at n = 3. The purity comparison has the sign of −3n²+28n−12. It is positive through n = 8 in this domain and strictly negative from n = 9 onward.",
+    "correspondence": {
+      "conclusion": "Eq. (34) with m = 3 and t = n gives (3n+8)/(3n+2)^2 and 3/(8n). The supremum equals their maximum. The prescribed diagonal witness belongs to the feasible set and has this purity. For 3 ≤ n ≤ 8 there is one entry 3/(3n+2) at (0,0) and 3n−1 entries 1/(3n+2). For n ≥ 9 there are n entries 2/(4n) with first index zero and 2n entries 1/(4n). These are Eq. (44) and Eq. (45) at m = 3.",
+      "correspondence": "A diagonal density matrix with either given spectrum is unitarily equivalent to any density matrix with the same spectrum. APPT and purity are invariant under that equivalence. The target therefore states equality of the maxima and the conjectured spectral attainment.",
+      "definitions": "The (i,a),(j,b) entry of the partial transpose is the (i,b),(j,a) entry of UρU†. Semidefinite positivity is required for each global unitary U. For Hermitian ρ, the trace of ρ squared is real and equals the sum of squared eigenvalues. The Lean set collects precisely these real purities of APPT density matrices.",
+      "hypotheses": "Every natural n with 3 ≤ n is included. Both matrix indices range over Fin 3 × Fin n, so the complex matrices describe all operators on the full bipartite space. The density hypotheses are positive semidefiniteness and complex trace equal to one. The APPT predicate quantifies over the unitary group on the whole tensor product.",
+      "reviewer": "site-review-57aNaX_XzINMaT_Y7Rqvy8DbjgiYh-Fz8HK2U0vTM1w",
+      "scope": "This is Conjecture 6.7 with the first local dimension fixed to three. The original domain is 2 ≤ m ≤ n with n > 2. The conjecture's higher and lower first local dimensions and the paper's separate absolute separability question in §7 have their own statements.",
+      "source_statement": "Conjecture 6.7 of arXiv:2608.03390v2, §6.1, p. 29, states that the full APPT purity maximum equals the inscribed-polytope maximum and is attained at the spectra of Eq. (44)."
+    },
+    "dependencies": "The target uses Mathlib finite complex matrices, ordinary trace, semidefinite positivity, the unitary group, and the real supremum. The original Theorem 6.3 and Eqs. (44)–(45) supply the polytope value and spectra.",
+    "domains": "Every natural n with 3 ≤ n is included. Both matrix indices range over Fin 3 × Fin n, so the complex matrices describe all operators on the full bipartite space.",
+    "nonvacuity": "The maximally mixed matrix I/(3n) is an APPT density matrix for every n in the domain. The feasible purities are at most one since the eigenvalues are nonnegative and sum to one. The explicit attaining state therefore realizes the real supremum as a maximum.",
+    "preparer": "site-publication-263aa44785181f1c262804b5024b7d26342e6efc",
+    "reviewer": "site-review-57aNaX_XzINMaT_Y7Rqvy8DbjgiYh-Fz8HK2U0vTM1w",
+    "source_sha256": "013262c4e99af836c2b9a795322687c3a382a59ac3c90104d04a720feed22ee3",
+    "target_digest": "a053dcb8e69b0903a13eada6a1e41be09b7f4326c53c486b0a4e0f139878eaf2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jennifer Ahiable",
+      "Naga Bhavya Teja Kothakonda",
+      "Andreas Winter"
+    ],
+    "locator": "arXiv:2608.03390v2, §6.1, Conjecture 6.7, printed and PDF p. 29, restricted to m = 3 and every n ≥ 3. Theorem 6.3 and Corollary 6.4, pp. 23–27, supply the polytope maximum and Eq. (44) gives the spectra.",
+    "path": "README.md",
+    "prior_credit": "Ahiable, Kothakonda and Winter prove the inscribed-polytope maximum in Theorem 6.3 and Corollary 6.4, give attaining spectra in Eq. (44), and conjecture the same maximum and attainment for the full APPT set. TrureTuring proves the full qutrit–qudit restriction for every n ≥ 3 in D5.S3.Quantum.Entanglement.AbsolutePPT.QutritQuditMaximumPurity.result at 6a8f937d37846efcc7c664305f7b5038f5239c57.",
+    "revision": "263aa44785181f1c262804b5024b7d26342e6efc",
+    "sha256": "013262c4e99af836c2b9a795322687c3a382a59ac3c90104d04a720feed22ee3"
+  },
+  "source_digest": "013262c4e99af836c2b9a795322687c3a382a59ac3c90104d04a720feed22ee3",
+  "sources": {
+    "README.md": {
+      "sha256": "013262c4e99af836c2b9a795322687c3a382a59ac3c90104d04a720feed22ee3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Order.Archimedean.Real.Basic\nimport Mathlib.Analysis.Complex.Order\nimport Mathlib.LinearAlgebra.Matrix.PosDef\nimport Mathlib.LinearAlgebra.Matrix.Trace\nimport Mathlib.LinearAlgebra.UnitaryGroup\n\nopen scoped ComplexOrder Matrix\n\n/-- Absolute PPT uses the second-factor partial transpose after every global unitary. -/\ndef qutritQuditAPPT {n : ℕ} (rho : Matrix (Fin 3 × Fin n) (Fin 3 × Fin n) ℂ) : Prop :=\n  ∀ U : Matrix.unitaryGroup (Fin 3 × Fin n) ℂ,\n    Matrix.PosSemidef (fun (p q : Fin 3 × Fin n) =>\n      ((U : Matrix (Fin 3 × Fin n) (Fin 3 × Fin n) ℂ) * rho *\n        (U : Matrix (Fin 3 × Fin n) (Fin 3 × Fin n) ℂ)ᴴ) (p.1, q.2) (q.1, p.2))\n\n/-- The larger of the two inscribed-polytope candidate purities in local dimension three. -/\nnoncomputable def qutritQuditPurityBound (n : ℕ) : ℝ :=\n  max ((3 * (n : ℝ) + 8) / (3 * (n : ℝ) + 2)^2) (3 / (8 * (n : ℝ)))\n\n/-- The computational-basis diagonal state with the prescribed maximizing spectrum. -/\nnoncomputable def qutritQuditAttainingState (n : ℕ) :\n    Matrix (Fin 3 × Fin n) (Fin 3 × Fin n) ℂ :=\n  Matrix.diagonal fun ij =>\n    Complex.ofReal (if n ≤ 8 then\n      (if ij.1 = 0 ∧ ij.2.val = 0 then 3 else 1) / (3 * (n : ℝ) + 2)\n    else\n      (if ij.1 = 0 then 2 else 1) / (4 * (n : ℝ)))\n\n/-- The exact maximum purity and its prescribed attainment in every qutrit–qudit dimension. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n →\n    (sSup {p : ℝ | ∃ rho : Matrix (Fin 3 × Fin n) (Fin 3 × Fin n) ℂ,\n      (rho.PosSemidef ∧ rho.trace = 1) ∧ qutritQuditAPPT rho ∧ (rho * rho).trace.re = p} =\n        qutritQuditPurityBound n) ∧\n    ∃ rho : Matrix (Fin 3 × Fin n) (Fin 3 × Fin n) ℂ,\n      rho = qutritQuditAttainingState n ∧\n      (rho.PosSemidef ∧ rho.trace = 1) ∧ qutritQuditAPPT rho ∧\n      (rho * rho).trace.re = qutritQuditPurityBound n\n",
+    "state": "preparing",
+    "target_digest": "a053dcb8e69b0903a13eada6a1e41be09b7f4326c53c486b0a4e0f139878eaf2"
+  },
+  "target_id": "proposition"
+}
