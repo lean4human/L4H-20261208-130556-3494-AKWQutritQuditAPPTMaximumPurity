@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The dimensions begin at n = 3. The purity comparison has the sign of −3n²+28n−12. It is positive through n = 8 in this domain and strictly negative from n = 9 onward.",
+      "clause": "density-domain",
+      "conclusion": "Both the set of feasible purities and the explicit witness require the same density hypotheses.",
+      "definitions": "Each variable ρ denotes one complex bipartite matrix on Fin 3 × Fin n.",
+      "dependencies": "The target uses Mathlib finite complex matrices, ordinary trace, semidefinite positivity, the unitary group, and the real supremum. The original Theorem 6.3 and Eqs. (44)–(45) supply the polytope value and spectra.",
+      "hypotheses": "The density hypotheses are positive semidefiniteness and complex trace equal to one. The APPT predicate quantifies over the unitary group on the whole tensor product.",
+      "nonvacuity": "The maximally mixed matrix I/(3n) is an APPT density matrix for every n in the domain. The feasible purities are at most one since the eigenvalues are nonnegative and sum to one. The explicit attaining state therefore realizes the real supremum as a maximum.",
+      "quantifiers": "Every natural n with 3 ≤ n is included. Both matrix indices range over Fin 3 × Fin n, so the complex matrices describe all operators on the full bipartite space.",
+      "scope_and_credit": "This is Conjecture 6.7 with the first local dimension fixed to three. The original domain is 2 ≤ m ≤ n with n > 2. The conjecture's higher and lower first local dimensions and the paper's separate absolute separability question in §7 have their own statements. Jennifer Ahiable, Naga Bhavya Teja Kothakonda, and Andreas Winter posed Conjecture 6.7 in arXiv:2608.03390v1 and retained it in v2, §6.1, p. 29. Theorem 6.3 and Corollary 6.4 establish the polytope calculation. TrureTuring supplies the proof in the qutrit sector.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The dimensions begin at n = 3. The purity comparison has the sign of −3n²+28n−12. It is positive through n = 8 in this domain and strictly negative from n = 9 onward.",
+      "clause": "absolute-ppt",
+      "conclusion": "Membership and attainment both require this unitary-quantified APPT condition.",
+      "definitions": "The (i,a),(j,b) entry of the partial transpose is the (i,b),(j,a) entry of UρU†. Semidefinite positivity is required for each global unitary U.",
+      "dependencies": "The target uses Mathlib finite complex matrices, ordinary trace, semidefinite positivity, the unitary group, and the real supremum. The original Theorem 6.3 and Eqs. (44)–(45) supply the polytope value and spectra.",
+      "hypotheses": "The density hypotheses are positive semidefiniteness and complex trace equal to one. The APPT predicate quantifies over the unitary group on the whole tensor product.",
+      "nonvacuity": "The maximally mixed matrix I/(3n) is an APPT density matrix for every n in the domain. The feasible purities are at most one since the eigenvalues are nonnegative and sum to one. The explicit attaining state therefore realizes the real supremum as a maximum.",
+      "quantifiers": "The universal quantifier ranges over all global unitary matrices for each eligible dimension.",
+      "scope_and_credit": "This is Conjecture 6.7 with the first local dimension fixed to three. The original domain is 2 ≤ m ≤ n with n > 2. The conjecture's higher and lower first local dimensions and the paper's separate absolute separability question in §7 have their own statements. Jennifer Ahiable, Naga Bhavya Teja Kothakonda, and Andreas Winter posed Conjecture 6.7 in arXiv:2608.03390v1 and retained it in v2, §6.1, p. 29. Theorem 6.3 and Corollary 6.4 establish the polytope calculation. TrureTuring supplies the proof in the qutrit sector.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The dimensions begin at n = 3. The purity comparison has the sign of −3n²+28n−12. It is positive through n = 8 in this domain and strictly negative from n = 9 onward.",
+      "clause": "purity-maximum",
+      "conclusion": "Eq. (34) with m = 3 and t = n gives (3n+8)/(3n+2)^2 and 3/(8n). The supremum equals their maximum. The prescribed diagonal witness belongs to the feasible set and has this purity.",
+      "definitions": "For Hermitian ρ, the trace of ρ squared is real and equals the sum of squared eigenvalues. The Lean set collects precisely these real purities of APPT density matrices.",
+      "dependencies": "The target uses Mathlib finite complex matrices, ordinary trace, semidefinite positivity, the unitary group, and the real supremum. The original Theorem 6.3 and Eqs. (44)–(45) supply the polytope value and spectra.",
+      "hypotheses": "Every candidate purity comes from a positive semidefinite trace-one APPT state.",
+      "nonvacuity": "The maximally mixed matrix I/(3n) is an APPT density matrix for every n in the domain. The feasible purities are at most one since the eigenvalues are nonnegative and sum to one. The explicit attaining state therefore realizes the real supremum as a maximum.",
+      "quantifiers": "Every natural n with 3 ≤ n is included. Both matrix indices range over Fin 3 × Fin n, so the complex matrices describe all operators on the full bipartite space.",
+      "scope_and_credit": "This is Conjecture 6.7 with the first local dimension fixed to three. The original domain is 2 ≤ m ≤ n with n > 2. The conjecture's higher and lower first local dimensions and the paper's separate absolute separability question in §7 have their own statements. Jennifer Ahiable, Naga Bhavya Teja Kothakonda, and Andreas Winter posed Conjecture 6.7 in arXiv:2608.03390v1 and retained it in v2, §6.1, p. 29. Theorem 6.3 and Corollary 6.4 establish the polytope calculation. TrureTuring supplies the proof in the qutrit sector.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The dimensions begin at n = 3. The purity comparison has the sign of −3n²+28n−12. It is positive through n = 8 in this domain and strictly negative from n = 9 onward.",
+      "clause": "first-spectrum",
+      "conclusion": "The first diagonal witness is APPT, has trace one, and attains the first purity, which is larger.",
+      "definitions": "For 3 ≤ n ≤ 8 there is one entry 3/(3n+2) at (0,0) and 3n−1 entries 1/(3n+2). For n ≥ 9 there are n entries 2/(4n) with first index zero and 2n entries 1/(4n). These are Eq. (44) and Eq. (45) at m = 3.",
+      "dependencies": "The target uses Mathlib finite complex matrices, ordinary trace, semidefinite positivity, the unitary group, and the real supremum. The original Theorem 6.3 and Eqs. (44)–(45) supply the polytope value and spectra.",
+      "hypotheses": "The first branch of the matrix is selected when n ≤ 8 and the outer domain gives 3 ≤ n.",
+      "nonvacuity": "The maximally mixed matrix I/(3n) is an APPT density matrix for every n in the domain. The feasible purities are at most one since the eigenvalues are nonnegative and sum to one. The explicit attaining state therefore realizes the real supremum as a maximum.",
+      "quantifiers": "For every n in the first regime, exactly one diagonal position has both indices zero.",
+      "scope_and_credit": "This is Conjecture 6.7 with the first local dimension fixed to three. The original domain is 2 ≤ m ≤ n with n > 2. The conjecture's higher and lower first local dimensions and the paper's separate absolute separability question in §7 have their own statements. Jennifer Ahiable, Naga Bhavya Teja Kothakonda, and Andreas Winter posed Conjecture 6.7 in arXiv:2608.03390v1 and retained it in v2, §6.1, p. 29. Theorem 6.3 and Corollary 6.4 establish the polytope calculation. TrureTuring supplies the proof in the qutrit sector.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The dimensions begin at n = 3. The purity comparison has the sign of −3n²+28n−12. It is positive through n = 8 in this domain and strictly negative from n = 9 onward.",
+      "clause": "second-spectrum",
+      "conclusion": "The second diagonal witness is APPT, has trace one, and attains the second purity, which is larger.",
+      "definitions": "For 3 ≤ n ≤ 8 there is one entry 3/(3n+2) at (0,0) and 3n−1 entries 1/(3n+2). For n ≥ 9 there are n entries 2/(4n) with first index zero and 2n entries 1/(4n). These are Eq. (44) and Eq. (45) at m = 3.",
+      "dependencies": "The target uses Mathlib finite complex matrices, ordinary trace, semidefinite positivity, the unitary group, and the real supremum. The original Theorem 6.3 and Eqs. (44)–(45) supply the polytope value and spectra.",
+      "hypotheses": "The second branch applies when n exceeds eight and is therefore at least nine.",
+      "nonvacuity": "The maximally mixed matrix I/(3n) is an APPT density matrix for every n in the domain. The feasible purities are at most one since the eigenvalues are nonnegative and sum to one. The explicit attaining state therefore realizes the real supremum as a maximum.",
+      "quantifiers": "For every n in the second regime, the second index runs through all n coordinates for each first index.",
+      "scope_and_credit": "This is Conjecture 6.7 with the first local dimension fixed to three. The original domain is 2 ≤ m ≤ n with n > 2. The conjecture's higher and lower first local dimensions and the paper's separate absolute separability question in §7 have their own statements. Jennifer Ahiable, Naga Bhavya Teja Kothakonda, and Andreas Winter posed Conjecture 6.7 in arXiv:2608.03390v1 and retained it in v2, §6.1, p. 29. Theorem 6.3 and Corollary 6.4 establish the polytope calculation. TrureTuring supplies the proof in the qutrit sector.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a406c357b7c8cc2b8c59579088c6bc3c183e36d9cc472b96348d0b6e7733800b",
+  "repository": "lean4human/L4H-20261208-130556-3494-AKWQutritQuditAPPTMaximumPurity",
+  "reviewer_operation": "site-review-57aNaX_XzINMaT_Y7Rqvy8DbjgiYh-Fz8HK2U0vTM1w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses anchor the density and dimension conditions, absolute PPT, the complete purity maximum, and both prescribed attaining spectra. Every n ≥ 3 lies in exactly one attainment branch. The two maximizing spectra in Eq. (44) specialize using t = n, with the transition between n = 8 and n = 9. The comparison and both spectra agree across arXiv:2608.03390v1 and v2. The existence of the diagonal witness and boundedness of the purity set make the supremum statement equivalent to a maximum.",
+  "source_digest": "013262c4e99af836c2b9a795322687c3a382a59ac3c90104d04a720feed22ee3",
+  "target_id": "proposition"
+}
